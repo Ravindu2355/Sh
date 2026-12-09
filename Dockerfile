@@ -3,19 +3,21 @@ FROM alpine:3.21
 RUN apk add --no-cache \
     openssh \
     nodejs \
-    npm \
-    bash
+    npm
 
 WORKDIR /app
 
-COPY package.json .
+COPY package.json /app/package.json
+
 RUN npm install --omit=dev
 
-COPY entrypoint.sh .
-COPY sshd_config .
+COPY . /app/
 
-RUN chmod +x entrypoint.sh
+RUN chmod +x /app/entrypoint.sh \
+    && test -f /app/server.js \
+    && echo "SERVER.JS FOUND SUCCESSFULLY" \
+    && ssh-keygen -A
 
-EXPOSE 2222 8000
+EXPOSE 8080
 
-CMD ["./entrypoint.sh"]
+CMD ["/app/entrypoint.sh"]

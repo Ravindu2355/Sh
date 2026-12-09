@@ -1,11 +1,13 @@
-#!/bin/bash
+#!/bin/sh
 
 set -e
 
 SSH_USER="${SSH_USER:-rvx}"
-SSH_PASS="${SSH_PASS:-rvx}"
+SSH_PASS="${SSH_PASS:-ChangeThisPassword}"
 
-adduser -D "$SSH_USER"
+if ! id "$SSH_USER" >/dev/null 2>&1; then
+    adduser -D "$SSH_USER"
+fi
 
 echo "$SSH_USER:$SSH_PASS" | chpasswd
 
@@ -15,4 +17,4 @@ mkdir -p /run/sshd
 
 /usr/sbin/sshd -f /app/sshd_config
 
-node /app/server.js
+exec node /app/server.js

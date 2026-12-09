@@ -1,0 +1,20 @@
+Port 2222
+AddressFamily any
+ListenAddress 0.0.0.0
+
+PermitRootLogin no
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM no
+
+AllowTcpForwarding yes
+AllowStreamLocalForwarding no
+GatewayPorts no
+
+X11Forwarding no
+PermitTunnel no
+
+ClientAliveInterval 60
+ClientAliveCountMax 2
+
+Subsystem sftp internal-sftp

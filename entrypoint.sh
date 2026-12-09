@@ -3,7 +3,7 @@
 set -e
 
 SSH_USER="${SSH_USER:-rvx}"
-SSH_PASS="${SSH_PASS:-ChangeThisPassword}"
+SSH_PASS="${SSH_PASS:-rvx}"
 
 adduser -D "$SSH_USER"
 

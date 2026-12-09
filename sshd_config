@@ -5,7 +5,6 @@ ListenAddress 0.0.0.0
 PermitRootLogin no
 PasswordAuthentication yes
 KbdInteractiveAuthentication no
-UsePAM no
 
 AllowTcpForwarding yes
 AllowStreamLocalForwarding no
